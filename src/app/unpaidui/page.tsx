@@ -152,7 +152,7 @@ const SHOWCASE_TEMPLATES: UnpaidTemplate[] = [
     title: "Rainboow",
     category: "Creative Technology & 3D",
     tag: "Web3 & 3D",
-    image: "/unpaidui/template-1.webp",
+    image: "/unpaidui/showcase-rainboow.webp",
     liveUrl: "https://rainboow.vercel.app",
   },
   {
@@ -285,7 +285,7 @@ export default function UnpaidUIPage() {
           {/* LEFT CARDS — slide in from left with stagger (all 5 always visible) */}
           {[
             { top: "8%", left: "3%", src: "/unpaidui/showcase-ostra.webp", alt: "Ostra", href: "https://ostra-umber.vercel.app", delay: 0.4 },
-            { top: "29%", left: "1.5%", src: "/unpaidui/template-1.webp", alt: "Rainboow", href: "https://rainboow.vercel.app", delay: 0.55 },
+            { top: "29%", left: "1.5%", src: "/unpaidui/showcase-rainboow.webp", alt: "Rainboow", href: "https://rainboow.vercel.app", delay: 0.55 },
             { top: "50%", left: "2.5%", src: "/unpaidui/showcase-wellnest.webp", alt: "Wellnest", href: "https://wellnest-gold-alpha.vercel.app", delay: 0.7 },
             { top: undefined, bottom: "7%", left: "3%", src: "/unpaidui/showcase-kraft.webp", alt: "Kraft", href: "https://kraft-gray.vercel.app", delay: 0.85 },
             { top: undefined, bottom: "16%", left: "15%", src: "/unpaidui/template-4.webp", alt: "Lumen", href: "https://lumen-sigma-lac.vercel.app", delay: 1.0 },

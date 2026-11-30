@@ -38,7 +38,7 @@ type Hackathon = {
 export const DATA = {
   name: "Miguel Fosso",
   initials: "MF",
-  url: "https://myportfolio-tan-zeta.vercel.app",
+  url: "https://onixe.vercel.app",
   location: "Cameroon",
   locationLink: "https://www.google.com/maps/place/Cameroon",
   description:

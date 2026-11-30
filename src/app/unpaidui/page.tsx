@@ -17,34 +17,55 @@ const glockGrotesque = localFont({
   display: "swap",
 });
 
-const SHOWCASE_TEMPLATES = [
-  {
-    id: "turnout",
-    title: "Turnout Experiences",
-    category: "Events & Brand Studio",
-    tag: "Experiential",
-    image: "/unpaidui/showcase-turnout.webp",
-  },
-  {
-    id: "sentinel",
-    title: "Sentinel Cyber",
-    category: "Cybersecurity & AI",
-    tag: "Enterprise",
-    image: "/unpaidui/showcase-sentinel.webp",
-  },
+export interface UnpaidTemplate {
+  id: string;
+  title: string;
+  category: string;
+  tag: string;
+  image: string;
+  liveUrl: string;
+}
+
+const SHOWCASE_TEMPLATES: UnpaidTemplate[] = [
   {
     id: "circular",
-    title: "Circular Platform",
+    title: "Circular",
     category: "Analytics & SaaS",
     tag: "High Performance",
     image: "/unpaidui/showcase-circular.webp",
+    liveUrl: "https://circular-swart.vercel.app",
+  },
+  {
+    id: "kraft",
+    title: "Kraft",
+    category: "AI & SaaS Studio",
+    tag: "Trending 2026",
+    image: "/unpaidui/showcase-kraft.webp",
+    liveUrl: "https://kraft-gray.vercel.app",
+  },
+  {
+    id: "inlay",
+    title: "Inlay",
+    category: "Creator & Link in Bio",
+    tag: "Minimalist",
+    image: "/unpaidui/showcase-inlay.webp",
+    liveUrl: "https://inlay-nine.vercel.app",
+  },
+  {
+    id: "kilowatt",
+    title: "Kilowatt",
+    category: "Clean Tech & Energy",
+    tag: "Smart Home",
+    image: "/unpaidui/showcase-kilowatt.webp",
+    liveUrl: "https://kilowatt-rouge.vercel.app",
   },
   {
     id: "arclight",
-    title: "Arclight Workspace",
+    title: "Arclight",
     category: "Productivity & SaaS",
     tag: "Collaboration",
     image: "/unpaidui/showcase-arclight.webp",
+    liveUrl: "https://arclight-zeta-five.vercel.app",
   },
   {
     id: "aldena",
@@ -52,34 +73,31 @@ const SHOWCASE_TEMPLATES = [
     category: "Creative Agency",
     tag: "Brand Identity",
     image: "/unpaidui/showcase-aldena.webp",
+    liveUrl: "https://aldena.vercel.app",
   },
   {
-    id: "pixelpush",
-    title: "Pixelpush Studio",
-    category: "AI Video & Creator",
-    tag: "Studio Grade",
+    id: "imageworks",
+    title: "ImageWorks",
+    category: "AI Image & Visual Engine",
+    tag: "Creative Studio",
     image: "/unpaidui/showcase-pixelpush.webp",
-  },
-  {
-    id: "ostra",
-    title: "Studio Ostra",
-    category: "Editorial & Luxury",
-    tag: "Awwwards SOTD",
-    image: "/unpaidui/showcase-ostra.webp",
-  },
-  {
-    id: "kraft",
-    title: "KRAFT AI",
-    category: "AI & SaaS Studio",
-    tag: "Trending 2026",
-    image: "/unpaidui/showcase-kraft.webp",
+    liveUrl: "https://imageworks-nine.vercel.app",
   },
   {
     id: "kora",
-    title: "Kora Growth",
+    title: "Kora",
     category: "Fintech & Venture",
     tag: "High Conversion",
     image: "/unpaidui/showcase-kora.webp",
+    liveUrl: "https://kora-two-dun.vercel.app",
+  },
+  {
+    id: "lumen",
+    title: "Lumen",
+    category: "Developer Platform",
+    tag: "Clean Architecture",
+    image: "/unpaidui/template-4.webp",
+    liveUrl: "https://lumen-sigma-lac.vercel.app",
   },
   {
     id: "mindscript",
@@ -87,41 +105,63 @@ const SHOWCASE_TEMPLATES = [
     category: "Health & Wellbeing",
     tag: "Minimalist",
     image: "/unpaidui/showcase-mindscript.webp",
+    liveUrl: "https://mindscript-tau.vercel.app",
   },
   {
-    id: "wellnest",
-    title: "Wellnest Health",
-    category: "Mobile & Telehealth",
-    tag: "Dark & Vibrant",
-    image: "/unpaidui/showcase-wellnest.webp",
-  },
-  {
-    id: "nexbot",
-    title: "Nexbot Cortex",
-    category: "Deep Tech & Robotics",
-    tag: "Web3 & Compute",
-    image: "/unpaidui/template-1.webp",
-  },
-  {
-    id: "carousel",
-    title: "3D Kinetic Carousel",
-    category: "Interactive Agency",
-    tag: "WebGL & 3D",
-    image: "/unpaidui/template-2.webp",
+    id: "hairline",
+    title: "Hairline UI",
+    category: "Design System & UI Components",
+    tag: "Micro-interactions",
+    image: "/unpaidui/showcase-circular.webp",
+    liveUrl: "https://hairlineui.vercel.app",
   },
   {
     id: "tldr",
-    title: "TLDR Digest",
+    title: "TLDR",
     category: "Productivity AI",
     tag: "Dark Mode",
     image: "/unpaidui/template-3.webp",
+    liveUrl: "https://tldr-livid.vercel.app",
   },
   {
-    id: "lumen",
-    title: "Lumen Scale",
-    category: "Developer Platform",
-    tag: "Clean Architecture",
-    image: "/unpaidui/template-4.webp",
+    id: "laboiteaslides",
+    title: "La Boîte à Slides",
+    category: "Presentation & Pitch Agency",
+    tag: "Corporate & B2B",
+    image: "/unpaidui/showcase-laboiteaslides.webp",
+    liveUrl: "https://laboiteaslides.vercel.app",
+  },
+  {
+    id: "ostra",
+    title: "Ostra",
+    category: "Editorial & Luxury",
+    tag: "Awwwards SOTD",
+    image: "/unpaidui/showcase-ostra.webp",
+    liveUrl: "https://ostra-umber.vercel.app",
+  },
+  {
+    id: "pixelpush",
+    title: "PixelPush",
+    category: "AI Video & Creator",
+    tag: "Studio Grade",
+    image: "/unpaidui/showcase-pixelpush.webp",
+    liveUrl: "https://pixelpush.vercel.app",
+  },
+  {
+    id: "rainboow",
+    title: "Rainboow",
+    category: "Creative Technology & 3D",
+    tag: "Web3 & 3D",
+    image: "/unpaidui/template-1.webp",
+    liveUrl: "https://rainboow.vercel.app",
+  },
+  {
+    id: "sentinel",
+    title: "Sentinel",
+    category: "Cybersecurity & AI",
+    tag: "Enterprise",
+    image: "/unpaidui/showcase-sentinel.webp",
+    liveUrl: "https://sentinel-nu-sepia.vercel.app",
   },
   {
     id: "skyagent",
@@ -129,6 +169,31 @@ const SHOWCASE_TEMPLATES = [
     category: "Workflow Assistant",
     tag: "Glassmorphism",
     image: "/unpaidui/showcase-skyagent.webp",
+    liveUrl: "https://unpaidui-skyagent.vercel.app",
+  },
+  {
+    id: "thaw",
+    title: "Thaw",
+    category: "Interactive 3D Experience",
+    tag: "WebGL & 3D",
+    image: "/unpaidui/template-2.webp",
+    liveUrl: "https://thaw-three.vercel.app",
+  },
+  {
+    id: "turnout",
+    title: "Turnout",
+    category: "Events & Brand Studio",
+    tag: "Experiential",
+    image: "/unpaidui/showcase-turnout.webp",
+    liveUrl: "https://turnout-pi.vercel.app",
+  },
+  {
+    id: "wellnest",
+    title: "Wellnest",
+    category: "Mobile & Telehealth",
+    tag: "Dark & Vibrant",
+    image: "/unpaidui/showcase-wellnest.webp",
+    liveUrl: "https://wellnest-gold-alpha.vercel.app",
   },
 ];
 
@@ -219,12 +284,12 @@ export default function UnpaidUIPage() {
 
           {/* LEFT CARDS — slide in from left with stagger (all 5 always visible) */}
           {[
-            { top: "8%", left: "3%", src: "/unpaidui/showcase-ostra.webp", alt: "Studio Ostra", delay: 0.4 },
-            { top: "29%", left: "1.5%", src: "/unpaidui/template-1.webp", alt: "Nexbot Cortex", delay: 0.55 },
-            { top: "50%", left: "2.5%", src: "/unpaidui/showcase-wellnest.webp", alt: "Wellnest Health", delay: 0.7 },
-            { top: undefined, bottom: "7%", left: "3%", src: "/unpaidui/showcase-kraft.webp", alt: "KRAFT AI", delay: 0.85 },
-            { top: undefined, bottom: "16%", left: "15%", src: "/unpaidui/template-4.webp", alt: "Lumen Scale", delay: 1.0 },
-          ].map(({ top, bottom, left, src, alt, delay }) => (
+            { top: "8%", left: "3%", src: "/unpaidui/showcase-ostra.webp", alt: "Ostra", href: "https://ostra-umber.vercel.app", delay: 0.4 },
+            { top: "29%", left: "1.5%", src: "/unpaidui/template-1.webp", alt: "Rainboow", href: "https://rainboow.vercel.app", delay: 0.55 },
+            { top: "50%", left: "2.5%", src: "/unpaidui/showcase-wellnest.webp", alt: "Wellnest", href: "https://wellnest-gold-alpha.vercel.app", delay: 0.7 },
+            { top: undefined, bottom: "7%", left: "3%", src: "/unpaidui/showcase-kraft.webp", alt: "Kraft", href: "https://kraft-gray.vercel.app", delay: 0.85 },
+            { top: undefined, bottom: "16%", left: "15%", src: "/unpaidui/template-4.webp", alt: "Lumen", href: "https://lumen-sigma-lac.vercel.app", delay: 1.0 },
+          ].map(({ top, bottom, left, src, alt, href, delay }) => (
             <motion.div
               key={alt}
               className="absolute z-10 block"
@@ -233,20 +298,28 @@ export default function UnpaidUIPage() {
               animate={{ x: 0, opacity: 1 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay }}
             >
-              <div className="relative w-20 sm:w-28 md:w-36 lg:w-44 xl:w-48 aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.7)] border border-white/20 transition-all duration-300 hover:scale-110 hover:z-30 cursor-pointer">
-                <Image src={src} alt={alt} fill className="object-cover object-center" />
-              </div>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Open ${alt} Live Demo`}
+                className="block focus:outline-none"
+              >
+                <div className="relative w-20 sm:w-28 md:w-36 lg:w-44 xl:w-48 aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.7)] border border-white/20 transition-all duration-300 hover:scale-110 hover:border-white/50 hover:z-30 cursor-pointer">
+                  <Image src={src} alt={alt} fill className="object-cover object-center" />
+                </div>
+              </a>
             </motion.div>
           ))}
 
           {/* RIGHT CARDS — slide in from right with stagger (all 5 always visible) */}
           {[
-            { top: "8%", right: "3%", src: "/unpaidui/showcase-kora.webp", alt: "Kora Growth", delay: 0.4 },
-            { top: "29%", right: "1.5%", src: "/unpaidui/template-2.webp", alt: "3D Kinetic Carousel", delay: 0.55 },
-            { top: "50%", right: "2.5%", src: "/unpaidui/template-3.webp", alt: "TLDR Digest", delay: 0.7 },
-            { top: undefined, bottom: "7%", right: "3%", src: "/unpaidui/showcase-mindscript.webp", alt: "MindScript Health", delay: 0.85 },
-            { top: undefined, bottom: "16%", right: "15%", src: "/unpaidui/showcase-skyagent.webp", alt: "SkyAgent Assistant", delay: 1.0 },
-          ].map(({ top, bottom, right, src, alt, delay }) => (
+            { top: "8%", right: "3%", src: "/unpaidui/showcase-kora.webp", alt: "Kora", href: "https://kora-two-dun.vercel.app", delay: 0.4 },
+            { top: "29%", right: "1.5%", src: "/unpaidui/template-2.webp", alt: "Thaw", href: "https://thaw-three.vercel.app", delay: 0.55 },
+            { top: "50%", right: "2.5%", src: "/unpaidui/template-3.webp", alt: "TLDR", href: "https://tldr-livid.vercel.app", delay: 0.7 },
+            { top: undefined, bottom: "7%", right: "3%", src: "/unpaidui/showcase-mindscript.webp", alt: "MindScript", href: "https://mindscript-tau.vercel.app", delay: 0.85 },
+            { top: undefined, bottom: "16%", right: "15%", src: "/unpaidui/showcase-skyagent.webp", alt: "SkyAgent", href: "https://unpaidui-skyagent.vercel.app", delay: 1.0 },
+          ].map(({ top, bottom, right, src, alt, href, delay }) => (
             <motion.div
               key={alt}
               className="absolute z-10 block"
@@ -255,9 +328,17 @@ export default function UnpaidUIPage() {
               animate={{ x: 0, opacity: 1 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay }}
             >
-              <div className="relative w-20 sm:w-28 md:w-36 lg:w-44 xl:w-48 aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.7)] border border-white/20 transition-all duration-300 hover:scale-110 hover:z-30 cursor-pointer">
-                <Image src={src} alt={alt} fill className="object-cover object-center" />
-              </div>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Open ${alt} Live Demo`}
+                className="block focus:outline-none"
+              >
+                <div className="relative w-20 sm:w-28 md:w-36 lg:w-44 xl:w-48 aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.7)] border border-white/20 transition-all duration-300 hover:scale-110 hover:border-white/50 hover:z-30 cursor-pointer">
+                  <Image src={src} alt={alt} fill className="object-cover object-center" />
+                </div>
+              </a>
             </motion.div>
           ))}
 
@@ -387,38 +468,48 @@ export default function UnpaidUIPage() {
                 transition={{
                   duration: 0.6,
                   ease: [0.22, 1, 0.36, 1],
-                  delay: (index % 3) * 0.12,
+                  delay: (index % 3) * 0.1,
                 }}
                 whileHover={{ y: -6 }}
-                className="group rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-white/25 hover:shadow-[0_15px_35px_rgba(229,9,20,0.12)] overflow-hidden transition-all duration-300 flex flex-col justify-between"
+                className="group rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-white/25 hover:shadow-[0_15px_35px_rgba(229,9,20,0.15)] overflow-hidden transition-all duration-300 flex flex-col justify-between"
               >
-                <div className="relative aspect-[16/11] w-full overflow-hidden bg-neutral-900">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
+                <a
+                  href={item.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block h-full focus:outline-none"
+                  title={`View ${item.title} Live Demo`}
+                >
+                  <div className="relative aspect-[16/11] w-full overflow-hidden bg-neutral-900">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
 
-                <div className="p-5 flex items-center justify-between">
-                  <div>
-                    <h3 className="text-base font-medium text-white group-hover:text-[#E50914] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-neutral-400 mt-0.5">
-                      {item.category}
-                    </p>
+                    {/* Live Preview pill on hover */}
+                    <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/75 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 text-[11px] font-medium text-white flex items-center gap-1.5 shadow-lg">
+                      <span>Live Demo</span>
+                      <ArrowUpRight className="w-3 h-3 text-[#E50914]" />
+                    </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={copyInstall}
-                    className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-neutral-300 hover:text-white hover:bg-white/15 transition-all cursor-pointer"
-                  >
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                </div>
+                  <div className="p-5 flex items-center justify-between">
+                    <div>
+                      <h3 className="text-base font-medium text-white group-hover:text-[#E50914] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-neutral-400 mt-0.5">
+                        {item.category}
+                      </p>
+                    </div>
+
+                    <div className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-neutral-300 group-hover:text-white group-hover:bg-[#E50914] group-hover:border-[#E50914] transition-all">
+                      <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                  </div>
+                </a>
               </motion.div>
             ))}
           </div>

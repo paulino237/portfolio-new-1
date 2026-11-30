@@ -5,22 +5,48 @@ import React, { useEffect, useRef, useState } from "react";
 import { PROJECTS } from "./ProjectsSection";
 import { ShimmerImage } from "./ShimmerImage";
 
+export const UNPAID_SHOWCASE_IMAGES = [
+  "/unpaidui/showcase-kilowatt.webp",
+  "/unpaidui/showcase-inlay.webp",
+  "/unpaidui/showcase-turnout.webp",
+  "/unpaidui/showcase-sentinel.webp",
+  "/unpaidui/showcase-circular.webp",
+  "/unpaidui/showcase-arclight.webp",
+  "/unpaidui/showcase-aldena.webp",
+  "/unpaidui/showcase-pixelpush.webp",
+  "/unpaidui/showcase-ostra.webp",
+  "/unpaidui/showcase-kraft.webp",
+  "/unpaidui/showcase-kora.webp",
+  "/unpaidui/showcase-mindscript.webp",
+  "/unpaidui/showcase-wellnest.webp",
+  "/unpaidui/template-1.webp",
+  "/unpaidui/template-2.webp",
+  "/unpaidui/template-3.webp",
+  "/unpaidui/template-4.webp",
+  "/unpaidui/showcase-skyagent.webp",
+  "/unpaidui/showcase-laboiteaslides.webp",
+];
+
 const PROJECT_IMAGES = PROJECTS.flatMap((p) => [
   p.images.main,
   ...(p.images.sub1 ? [p.images.sub1] : []),
   ...(p.images.sub2 ? [p.images.sub2] : []),
 ]).filter((img): img is string => Boolean(img));
 
-const midpoint = Math.ceil(PROJECT_IMAGES.length / 2);
+// Combined portfolio projects and all UnpaidUI templates
+const ALL_SHOWCASE_IMAGES = [
+  ...PROJECT_IMAGES,
+  ...UNPAID_SHOWCASE_IMAGES,
+];
+
+const midpoint = Math.ceil(ALL_SHOWCASE_IMAGES.length / 2);
 const ROW1_IMAGES = [
-  ...PROJECT_IMAGES.slice(0, midpoint),
-  ...PROJECT_IMAGES.slice(0, midpoint),
-  ...PROJECT_IMAGES.slice(0, midpoint),
+  ...ALL_SHOWCASE_IMAGES.slice(0, midpoint),
+  ...ALL_SHOWCASE_IMAGES.slice(0, midpoint),
 ];
 const ROW2_IMAGES = [
-  ...PROJECT_IMAGES.slice(midpoint),
-  ...PROJECT_IMAGES.slice(midpoint),
-  ...PROJECT_IMAGES.slice(midpoint),
+  ...ALL_SHOWCASE_IMAGES.slice(midpoint),
+  ...ALL_SHOWCASE_IMAGES.slice(midpoint),
 ];
 
 function AutoScrollRow({

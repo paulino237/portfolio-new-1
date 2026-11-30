@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Star } from "lucide-react";
 import { FadeIn } from "./FadeIn";
 import { ShimmerImage } from "./ShimmerImage";
 
@@ -10,6 +12,8 @@ export interface ProjectItem {
   category: string;
   name: string;
   href?: string;
+  starred?: boolean;
+  isUnpaidUI?: boolean;
   images: {
     main: string;
     sub1?: string;
@@ -20,6 +24,17 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   {
     number: "01",
+    category: "Open-Source Platform & Templates",
+    name: "UnpaidUI",
+    href: "/unpaidui",
+    starred: true,
+    isUnpaidUI: true,
+    images: {
+      main: "/unpaidui/red-fabric-bg-hd.webp",
+    },
+  },
+  {
+    number: "02",
     category: "Streaming Media & VOD",
     name: "NBIKO TV",
     href: "https://nbiko.escrutin.live/",
@@ -28,7 +43,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "02",
+    number: "03",
     category: "Fashion Contest & Voting",
     name: "Master Couturier RDC",
     href: "https://vote.mastercouturerdc.com/",
@@ -37,7 +52,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "03",
+    number: "04",
     category: "Digital Studio & Ecosystem",
     name: "Onixe",
     href: "https://onixe.app",
@@ -46,7 +61,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "04",
+    number: "05",
     category: "Mobile & Fintech",
     name: "Mayo App Mobile",
     href: "https://play.google.com/store/apps/details?id=com.mayocustomer.app&hl=fr",
@@ -55,7 +70,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "05",
+    number: "06",
     category: "Fintech & Rewards",
     name: "Mission Million",
     href: "https://app.mayooapp.com/mission-million/login",
@@ -64,7 +79,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "06",
+    number: "07",
     category: "Fintech & Online Voting",
     name: "CAN Miss & Mister",
     href: "https://canmissmister.com/",
@@ -73,7 +88,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "07",
+    number: "08",
     category: "Cultural Event & Experience",
     name: "Cerveau d'Afrique",
     href: "https://cerveaudafrique.com/",
@@ -82,7 +97,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "08",
+    number: "09",
     category: "Reality Web & Voting",
     name: "La Villa des Immatures",
     href: "https://lmi.escrutin.live/",
@@ -91,7 +106,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "09",
+    number: "10",
     category: "Reality Web-Magazine",
     name: "House of Challenge",
     href: "https://houseofchallenge.org/en",
@@ -100,7 +115,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "10",
+    number: "11",
     category: "Online Voting Platform",
     name: "eScrutin",
     href: "https://www.escrutin.net/",
@@ -109,7 +124,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "11",
+    number: "12",
     category: "Event Ticketing SaaS",
     name: "Ongoo Billet",
     href: "https://ongoo.cm",
@@ -118,7 +133,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "12",
+    number: "13",
     category: "Connected Health",
     name: "SoSan Health",
     href: "https://play.google.com/store/search?q=sosan&c=apps&hl=fr",
@@ -127,7 +142,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "13",
+    number: "14",
     category: "AI & Legal Tech",
     name: "KLAVIS AI",
     href: "https://klavis.app",
@@ -136,7 +151,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "14",
+    number: "15",
     category: "3D Animation & WebGL",
     name: "3AXIS Engine",
     href: "https://www.npmjs.com/package/3axis",
@@ -145,7 +160,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
-    number: "15",
+    number: "16",
     category: "Workflow & Collaboration",
     name: "NexusFlow",
     href: "#",
@@ -165,7 +180,6 @@ export function ProjectsSection() {
       className="bg-[#0C0C0C] z-10 relative pt-20 sm:pt-28 md:pt-36 pb-28 sm:pb-36 px-4 sm:px-6 md:px-10"
     >
       <div className="max-w-7xl mx-auto flex flex-col items-center">
-
         {/* Heading */}
         <FadeIn delay={0.1} y={24} duration={0.6}>
           <h2
@@ -196,17 +210,47 @@ export function ProjectsSection() {
                       <ShimmerImage
                         src={project.images.main}
                         alt={`${project.name} preview`}
-                        className="object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                       />
+
+                      {/* UnpaidUI Logo Overlay */}
+                      {project.isUnpaidUI && (
+                        <div className="absolute inset-0 flex items-center justify-center p-6 sm:p-8 pointer-events-none bg-black/15">
+                          <div className="relative w-44 h-12 sm:w-52 sm:h-14 drop-shadow-[0_8px_20px_rgba(0,0,0,0.7)]">
+                            <Image
+                              src="/unpaidui/logo-white-transparent.png"
+                              alt="UnpaidUI Logo"
+                              fill
+                              className="object-contain"
+                              priority
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Golden Star for Starred Projects */}
+                      {project.starred && (
+                        <div
+                          className="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-black/65 backdrop-blur-md border border-amber-400/40 flex items-center justify-center shadow-[0_0_16px_rgba(251,191,36,0.35)]"
+                          title="Featured Project"
+                        >
+                          <Star className="w-4 h-4 fill-amber-400 text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.6)]" />
+                        </div>
+                      )}
                     </div>
                   </div>
 
                   {/* Bottom Metadata & Arrow Action */}
                   <div className="px-5 sm:px-7 md:px-8 pb-5 sm:pb-7 md:pb-8 pt-2 flex items-center justify-between gap-4">
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-white font-medium text-base sm:text-lg tracking-tight truncate group-hover:text-white transition-colors">
-                        {project.name}
-                      </h3>
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-white font-medium text-base sm:text-lg tracking-tight truncate group-hover:text-white transition-colors">
+                          {project.name}
+                        </h3>
+                        {project.starred && (
+                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0 drop-shadow-[0_0_4px_rgba(251,191,36,0.5)]" />
+                        )}
+                      </div>
                       <p className="text-neutral-400 text-xs sm:text-sm font-normal mt-0.5 truncate">
                         {project.category}
                       </p>
@@ -228,14 +272,23 @@ export function ProjectsSection() {
                   className="border-r border-b border-white/[0.12]"
                 >
                   {project.href ? (
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block h-full focus:outline-none"
-                    >
-                      {CardContent}
-                    </a>
+                    project.href.startsWith("/") ? (
+                      <Link
+                        href={project.href}
+                        className="block h-full focus:outline-none"
+                      >
+                        {CardContent}
+                      </Link>
+                    ) : (
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block h-full focus:outline-none"
+                      >
+                        {CardContent}
+                      </a>
+                    )
                   ) : (
                     CardContent
                   )}

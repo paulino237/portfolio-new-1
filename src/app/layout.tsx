@@ -31,22 +31,11 @@ export const metadata: Metadata = {
     siteName: `${DATA.name} Portfolio`,
     locale: "fr_FR",
     type: "website",
-    images: [
-      {
-        url: avatarImageUrl,
-        secureUrl: avatarImageUrl,
-        width: 1200,
-        height: 1200,
-        type: "image/jpeg",
-        alt: `${DATA.name} - Senior Full-Stack Engineer`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${DATA.name} — Senior Full-Stack Engineer & Tech Lead`,
     description: siteDescription,
-    images: [avatarImageUrl],
     creator: "@miguelFosso",
   },
   robots: {
@@ -74,17 +63,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={kanit.variable}>
-      <head>
-        {/* Direct Meta tags for WhatsApp, Telegram and Social Crawlers */}
-        <meta property="og:image" content={avatarImageUrl} />
-        <meta property="og:image:secure_url" content={avatarImageUrl} />
-        <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="1200" />
-        <meta property="og:image:alt" content={DATA.name} />
-        <meta name="twitter:image" content={avatarImageUrl} />
-        <link rel="image_src" href={avatarImageUrl} />
-      </head>
       <body className="bg-[#0C0C0C] text-[#D7E2EA] font-sans antialiased min-h-screen selection:bg-[#7621B0]/30 selection:text-white">
         {children}
       </body>

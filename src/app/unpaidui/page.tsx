@@ -80,7 +80,7 @@ const SHOWCASE_TEMPLATES: UnpaidTemplate[] = [
     title: "ImageWorks",
     category: "AI Image & Visual Engine",
     tag: "Creative Studio",
-    image: "/unpaidui/showcase-pixelpush.webp",
+    image: "/unpaidui/showcase-imageworks.webp",
     liveUrl: "https://imageworks-nine.vercel.app",
   },
   {

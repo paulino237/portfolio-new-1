@@ -195,6 +195,14 @@ const SHOWCASE_TEMPLATES: UnpaidTemplate[] = [
     image: "/unpaidui/showcase-wellnest.webp",
     liveUrl: "https://wellnest-gold-alpha.vercel.app",
   },
+  {
+    id: "premotio",
+    title: "Premotio",
+    category: "Motion & Component Library",
+    tag: "3D & Interactive",
+    image: "/unpaidui/showcase-premotio.webp",
+    liveUrl: "https://premotio.vercel.app",
+  },
 ];
 
 const WHAT_IS_UNPAIDUI_TEXT =

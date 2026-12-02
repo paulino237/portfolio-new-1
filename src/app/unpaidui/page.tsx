@@ -176,7 +176,7 @@ const SHOWCASE_TEMPLATES: UnpaidTemplate[] = [
     title: "Thaw",
     category: "Interactive 3D Experience",
     tag: "WebGL & 3D",
-    image: "/unpaidui/template-2.webp",
+    image: "/unpaidui/showcase-thaw.webp",
     liveUrl: "https://thaw-three.vercel.app",
   },
   {
@@ -323,7 +323,7 @@ export default function UnpaidUIPage() {
           {/* RIGHT CARDS — slide in from right with stagger (all 5 always visible) */}
           {[
             { top: "8%", right: "3%", src: "/unpaidui/showcase-kora.webp", alt: "Kora", href: "https://kora-two-dun.vercel.app", delay: 0.4 },
-            { top: "29%", right: "1.5%", src: "/unpaidui/template-2.webp", alt: "Thaw", href: "https://thaw-three.vercel.app", delay: 0.55 },
+            { top: "29%", right: "1.5%", src: "/unpaidui/showcase-thaw.webp", alt: "Thaw", href: "https://thaw-three.vercel.app", delay: 0.55 },
             { top: "50%", right: "2.5%", src: "/unpaidui/template-3.webp", alt: "TLDR", href: "https://tldr-livid.vercel.app", delay: 0.7 },
             { top: undefined, bottom: "7%", right: "3%", src: "/unpaidui/showcase-mindscript.webp", alt: "MindScript", href: "https://mindscript-tau.vercel.app", delay: 0.85 },
             { top: undefined, bottom: "16%", right: "15%", src: "/unpaidui/showcase-skyagent.webp", alt: "SkyAgent", href: "https://unpaidui-skyagent.vercel.app", delay: 1.0 },
